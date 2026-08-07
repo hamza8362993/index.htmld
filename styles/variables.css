@@ -1,0 +1,79 @@
+/* Default theme variables — overwritten at runtime by ui/theme-manager.js,
+   but present here so the UI never flashes unstyled before boot completes. */
+:root {
+  --bg-desktop: radial-gradient(circle at 20% 20%, #2b1055, #0f0c29 60%, #060612);
+  --bg-window: rgba(24, 26, 38, 0.92);
+  --bg-panel: rgba(18, 19, 30, 0.96);
+  --bg-elevated: rgba(36, 39, 58, 0.95);
+  --text-primary: #f2f1fb;
+  --text-secondary: #a9a7c7;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent: #6c5ce7;
+  --accent-strong: #8e7bf5;
+  --success: #26de81;
+  --warning: #ffb84d;
+  --danger: #ff5e6c;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --font-scale: 1;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  font-size: calc(14px * var(--font-scale));
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+button:hover { background: var(--accent); }
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.4; cursor: not-allowed; background: var(--bg-elevated); }
+
+input, select, textarea {
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+code {
+  font-family: var(--font-mono);
+  background: var(--bg-panel);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+h2, h3 { margin: 0 0 12px; }

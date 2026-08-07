@@ -1,0 +1,121 @@
+/* Boot screen */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #05050a;
+  color: #fff;
+  gap: 18px;
+  transition: opacity 0.5s ease;
+}
+#boot-screen.is-hidden { opacity: 0; pointer-events: none; }
+.boot-logo {
+  font-size: 52px;
+  animation: boot-pulse 2s ease-in-out infinite;
+}
+.boot-title { font-size: 20px; font-weight: 600; letter-spacing: 0.04em; }
+.boot-progress-track {
+  width: 320px;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.boot-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6c5ce7, #00e5ff);
+  transition: width 0.25s ease;
+}
+.boot-step-label { font-size: 13px; color: #8f8fb3; min-height: 18px; }
+@keyframes boot-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* Login screen */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-desktop);
+}
+.login-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  width: 340px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.login-avatar { font-size: 48px; margin-bottom: 8px; }
+.login-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+.login-form { display: flex; flex-direction: column; gap: 10px; }
+.login-error { color: var(--danger); font-size: 13px; min-height: 16px; }
+.login-hint { color: var(--text-secondary); font-size: 12px; margin-top: 14px; }
+
+/* Desktop root */
+#desktop {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-desktop);
+  overflow: hidden;
+}
+#wallpaper-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.desktop-icons {
+  position: absolute;
+  inset: 16px 16px 60px 16px;
+  z-index: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 92px);
+  gap: 4px;
+  justify-content: start;
+  align-content: start;
+}
+.desktop-icon {
+  width: 88px;
+  height: 88px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  animation: icon-fade-in 0.4s ease both;
+  animation-delay: calc(var(--i, 0) * 0.03s);
+}
+.desktop-icon:hover, .desktop-icon.is-selected { background: rgba(255, 255, 255, 0.08); border-color: var(--border-subtle); }
+.desktop-icon-glyph { font-size: 30px; }
+.desktop-icon-label { font-size: 11px; color: var(--text-primary); text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+@keyframes icon-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.context-menu {
+  position: fixed;
+  z-index: 5000;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  box-shadow: var(--shadow);
+}
+.context-menu button {
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+}
+.context-menu button:hover { background: var(--accent); }

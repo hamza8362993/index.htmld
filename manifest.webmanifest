@@ -1,0 +1,11 @@
+{
+  "name": "Système d'Intelligence Numérique Autonome",
+  "short_name": "AOS",
+  "description": "Ordinateur virtuel intelligent fonctionnant entièrement dans le navigateur.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05050a",
+  "theme_color": "#0f0c29",
+  "orientation": "any",
+  "icons": []
+}

@@ -1,0 +1,128 @@
+/* Generic app layout helpers */
+.app-file-explorer, .app-terminal, .app-code-editor, .app-browser, .app-settings,
+.app-dev-console, .app-assistant, .app-task-manager {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  font-size: 13px;
+}
+
+/* File Explorer */
+.fe-toolbar { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--border-subtle); flex-wrap: wrap; }
+.fe-toolbar button { font-size: 12px; }
+.fe-breadcrumb { padding: 6px 10px; font-size: 12px; color: var(--text-secondary); display: flex; gap: 4px; }
+.fe-crumb { background: transparent; padding: 2px 4px; font-size: 12px; }
+.fe-body { flex: 1; display: flex; overflow: hidden; }
+.fe-list { flex: 2; overflow: auto; padding: 6px; }
+.fe-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--radius-sm); cursor: pointer; }
+.fe-item:hover { background: var(--bg-elevated); }
+.fe-item.is-selected { background: var(--accent); }
+.fe-item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fe-item-meta { font-size: 11px; color: var(--text-secondary); }
+.fe-empty { padding: 30px; text-align: center; color: var(--text-secondary); }
+.fe-details { flex: 1; border-left: 1px solid var(--border-subtle); padding: 14px; overflow: auto; color: var(--text-secondary); font-size: 12px; }
+.fe-details-name { font-size: 14px; color: var(--text-primary); margin-bottom: 10px; }
+.fe-details-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border-subtle); }
+.fe-ai-analysis { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); }
+.fe-ai-title { font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+
+/* Terminal */
+.app-terminal { background: #0b0c14; font-family: var(--font-mono); }
+.terminal-output { flex: 1; overflow: auto; padding: 10px; }
+.terminal-line { white-space: pre-wrap; word-break: break-word; line-height: 1.5; font-size: 12.5px; }
+.term-error { color: var(--danger); }
+.term-dir { color: #6cc3ff; }
+.term-prompt-echo { color: var(--accent-strong); }
+.terminal-input-line { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--border-subtle); }
+.terminal-prompt { color: var(--success); font-size: 12.5px; white-space: nowrap; }
+.terminal-input { flex: 1; background: transparent; border: none; font-family: var(--font-mono); font-size: 12.5px; }
+.terminal-input:focus { outline: none; }
+
+/* Code Editor */
+.editor-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--border-subtle); }
+.editor-lang { margin-left: auto; font-size: 11px; color: var(--text-secondary); text-transform: uppercase; }
+.editor-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border-subtle); }
+.editor-tab { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; border-right: 1px solid var(--border-subtle); cursor: pointer; white-space: nowrap; }
+.editor-tab.is-active { background: var(--bg-elevated); }
+.editor-tab-close { background: transparent; padding: 0 4px; font-size: 14px; }
+.editor-area { position: relative; flex: 1; overflow: hidden; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+.editor-highlight, .editor-textarea {
+  position: absolute; inset: 0;
+  margin: 0; padding: 12px;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word;
+  overflow: auto;
+}
+.editor-highlight { color: var(--text-primary); pointer-events: none; }
+.editor-textarea { background: transparent; color: transparent; caret-color: var(--text-primary); border: none; resize: none; }
+.editor-textarea:focus { outline: none; }
+.tok-keyword { color: #ff79c6; }
+.tok-string { color: #a6e22e; }
+.tok-comment { color: #6272a4; font-style: italic; }
+.tok-number { color: #bd93f9; }
+.editor-statusbar { padding: 4px 10px; font-size: 11px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+
+/* Browser */
+.browser-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--border-subtle); }
+.browser-url { flex: 1; }
+.browser-bookmarks { display: flex; gap: 6px; padding: 6px 8px; overflow-x: auto; border-bottom: 1px solid var(--border-subtle); }
+.browser-bookmark { font-size: 11px; white-space: nowrap; }
+.browser-bookmarks-empty { font-size: 11px; color: var(--text-secondary); }
+.browser-frame { flex: 1; border: none; background: #fff; }
+
+/* Settings */
+.app-settings { flex-direction: row; }
+.settings-sidebar { width: 190px; border-right: 1px solid var(--border-subtle); padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.settings-tab { text-align: left; background: transparent; font-size: 12.5px; }
+.settings-tab.is-active { background: var(--accent); }
+.settings-content { flex: 1; overflow: auto; padding: 20px; }
+.settings-field { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+.settings-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.settings-user-row, .settings-permission-row, .settings-plugin-row, .settings-backup-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); font-size: 12.5px; }
+.settings-badge { background: var(--success); color: #06301a; padding: 2px 8px; border-radius: 10px; font-size: 10px; }
+.settings-toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+
+/* Dev Console */
+.devconsole-tabs { display: flex; border-bottom: 1px solid var(--border-subtle); }
+.devconsole-tab { background: transparent; border-radius: 0; padding: 10px 16px; font-size: 12px; }
+.devconsole-tab.is-active { border-bottom: 2px solid var(--accent); }
+.devconsole-panel { flex: 1; overflow: auto; padding: 8px; font-family: var(--font-mono); font-size: 11.5px; display: flex; flex-direction: column; }
+.devconsole-event-line { padding: 2px 4px; border-bottom: 1px solid rgba(255,255,255,0.03); word-break: break-word; }
+.devconsole-log-filters { display: flex; gap: 4px; margin-bottom: 6px; }
+.devconsole-log-filters button { font-size: 10px; padding: 3px 8px; }
+.devconsole-log-filters .is-active { background: var(--accent); }
+.devconsole-log-row { display: grid; grid-template-columns: 70px 100px 1fr 70px; gap: 8px; padding: 3px 4px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.log-error .log-level { color: var(--danger); }
+.log-warn .log-level { color: var(--warning); }
+.log-info .log-level { color: #6cc3ff; }
+.log-debug .log-level { color: var(--text-secondary); }
+.devconsole-repl-output { flex: 1; overflow: auto; margin-bottom: 6px; }
+.repl-input-echo { color: var(--accent-strong); }
+.repl-error { color: var(--danger); }
+.devconsole-repl-input { font-family: var(--font-mono); font-size: 12px; }
+.devconsole-empty { padding: 20px; text-align: center; color: var(--text-secondary); }
+
+/* Assistant */
+.assistant-messages { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.assistant-msg { max-width: 85%; padding: 10px 12px; border-radius: var(--radius-md); font-size: 13px; line-height: 1.5; }
+.assistant-msg-ai { background: var(--bg-elevated); align-self: flex-start; }
+.assistant-msg-user { background: var(--accent); align-self: flex-end; }
+.assistant-msg-thinking { opacity: 0.6; }
+.assistant-quick-actions { display: flex; gap: 6px; padding: 0 12px 8px; overflow-x: auto; }
+.assistant-chip { font-size: 11px; white-space: nowrap; background: var(--bg-elevated); }
+.assistant-input-row { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border-subtle); }
+.assistant-input { flex: 1; }
+.assistant-mic.is-listening { background: var(--danger); }
+
+/* Task Manager */
+.taskmgr-header, .taskmgr-row { display: grid; grid-template-columns: 50px 1fr 90px 90px 70px 90px 80px; gap: 8px; padding: 8px 12px; font-size: 12px; align-items: center; }
+.taskmgr-header { color: var(--text-secondary); border-bottom: 1px solid var(--border-subtle); font-size: 11px; text-transform: uppercase; }
+.taskmgr-list { flex: 1; overflow: auto; }
+.taskmgr-row { border-bottom: 1px solid rgba(255,255,255,0.04); }
+.taskmgr-state { text-transform: capitalize; }
+.taskmgr-state-running { color: var(--success); }
+.taskmgr-state-crashed { color: var(--danger); }
+.taskmgr-state-suspended { color: var(--warning); }
+.taskmgr-footer { padding: 8px 12px; font-size: 11px; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+.taskmgr-empty { padding: 30px; text-align: center; color: var(--text-secondary); }

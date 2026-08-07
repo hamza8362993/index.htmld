@@ -1,0 +1,24 @@
+/* Theme-related transitions and accessibility rules. Theme variable values
+   themselves are set at runtime by ui/theme-manager.js (see styles/variables.css
+   for the default fallback set). */
+
+body, .os-window, .taskbar-tray, .toast, .desktop-icon, button, input, select, textarea {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+[data-theme="midnight-contrast"] .os-window {
+  border-width: 2px;
+}
+
+[data-theme="aurora-light"] .terminal-output,
+[data-theme="aurora-light"] .app-terminal {
+  background: #14141c;
+}

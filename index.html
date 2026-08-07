@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Système d'Intelligence Numérique Autonome</title>
+<meta name="description" content="Ordinateur virtuel intelligent fonctionnant entièrement dans le navigateur." />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0f0c29" />
+<link rel="stylesheet" href="styles/variables.css" />
+<link rel="stylesheet" href="styles/main.css" />
+<link rel="stylesheet" href="styles/windows.css" />
+<link rel="stylesheet" href="styles/taskbar.css" />
+<link rel="stylesheet" href="styles/apps.css" />
+<link rel="stylesheet" href="styles/themes.css" />
+</head>
+<body>
+
+<div id="boot-screen">
+  <div class="boot-logo">◆</div>
+  <div class="boot-title">SYSTÈME D'INTELLIGENCE NUMÉRIQUE AUTONOME</div>
+  <div class="boot-progress-track"><div class="boot-progress-fill" id="boot-progress-fill"></div></div>
+  <div class="boot-step-label" id="boot-step-label">Initialisation…</div>
+</div>
+
+<div id="login-screen" hidden></div>
+
+<div id="desktop" hidden>
+  <canvas id="wallpaper-canvas"></canvas>
+</div>
+
+<div id="taskbar" hidden></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
