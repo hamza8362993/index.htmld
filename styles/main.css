@@ -54,9 +54,14 @@
   text-align: center;
 }
 .login-avatar { font-size: 48px; margin-bottom: 8px; }
-.login-title { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+.login-title { font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+.login-mode-switch { display: flex; gap: 4px; background: var(--bg-elevated); border-radius: var(--radius-md); padding: 4px; margin-bottom: 18px; }
+.login-mode-btn { flex: 1; background: transparent; font-size: 12px; padding: 7px 10px; }
+.login-mode-btn.is-active { background: var(--accent); }
 .login-form { display: flex; flex-direction: column; gap: 10px; }
-.login-error { color: var(--danger); font-size: 13px; min-height: 16px; }
+.login-link { background: transparent; color: var(--accent-strong); font-size: 12px; padding: 8px 0 0; }
+.login-link:hover { background: transparent; text-decoration: underline; }
+.login-error { color: var(--danger); font-size: 13px; min-height: 16px; margin-top: 6px; }
 .login-hint { color: var(--text-secondary); font-size: 12px; margin-top: 14px; }
 
 /* Desktop root */

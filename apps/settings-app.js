@@ -86,6 +86,12 @@ function buildSettings(ctx) {
         <select name="role"><option value="standard">Standard</option><option value="admin">Administrateur</option><option value="guest">Invité</option></select>
         <button type="submit">Créer</button>
       </form>
+      <h3>Changer mon mot de passe</h3>
+      <form id="change-password-form" class="settings-form">
+        <input name="oldPassword" type="password" placeholder="Mot de passe actuel" required />
+        <input name="newPassword" type="password" placeholder="Nouveau mot de passe" required />
+        <button type="submit">Changer</button>
+      </form>
     `;
     contentEl.querySelector('#new-user-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -94,6 +100,17 @@ function buildSettings(ctx) {
         await userManager.createUser(form.get('username'), form.get('password'), { role: form.get('role') });
         notificationCenter.push({ title: 'Utilisateur créé', body: form.get('username'), kind: 'success', source: 'settings' });
         renderAccounts();
+      } catch (err) {
+        notificationCenter.push({ title: 'Erreur', body: err.message, kind: 'error', source: 'settings' });
+      }
+    });
+    contentEl.querySelector('#change-password-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = new FormData(e.target);
+      try {
+        await userManager.changePassword(userManager.currentUser, form.get('oldPassword'), form.get('newPassword'));
+        notificationCenter.push({ title: 'Mot de passe changé', body: 'Votre mot de passe a été mis à jour.', kind: 'success', source: 'settings' });
+        e.target.reset();
       } catch (err) {
         notificationCenter.push({ title: 'Erreur', body: err.message, kind: 'error', source: 'settings' });
       }

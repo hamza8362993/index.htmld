@@ -79,6 +79,23 @@ export class UserManager {
     this.bus.emit('user:password-changed', { username });
   }
 
+  /**
+   * Resets a local account's password without requiring the old one. There
+   * is no email/SMS recovery channel in a fully offline, single-device
+   * system — anyone at the keyboard already has full access to the browser
+   * profile (and could otherwise just clear site data), so a local reset
+   * from the login screen is the appropriate recovery mechanism here.
+   */
+  async resetPassword(username, newPassword) {
+    const record = await this.db.get(STORES.USERS, username);
+    if (!record) throw new Error('Utilisateur inconnu');
+    const { hash, salt } = await cryptoService.hashPassword(newPassword);
+    record.passwordHash = hash;
+    record.passwordSalt = salt;
+    await this.db.put(STORES.USERS, record);
+    this.bus.emit('user:password-reset', { username });
+  }
+
   async updatePreferences(username, patch) {
     const record = await this.db.get(STORES.USERS, username);
     if (!record) throw new Error('Utilisateur inconnu');
